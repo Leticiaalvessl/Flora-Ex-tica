@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorar - Flora Exótica</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Flora Exótica</h1>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="buscarInput" placeholder="Buscar flores...">
+                <button onclick="filtrarFlores()">🔍</button>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="explorar.html" class="active">Explorar</a></li>
+                    <li><a href="contribuir.html">Contribuir</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="filtros">
+            <div class="container">
+                <h2>Explorar Flores Exóticas</h2>
+                <div class="filtros-container">
+                    <select id="filtroCategoria">
+                        <option value="">Todas as categorias</option>
+                        <option value="Orquídeas">Orquídeas</option>
+                        <option value="Flores Tropicais">Flores Tropicais</option>
+                        <option value="Flores Nativas">Flores Nativas</option>
+                        <option value="Plantas Carnívoras">Plantas Carnívoras</option>
+                        <option value="Flores Aquáticas">Flores Aquáticas</option>
+                    </select>
+                    <button onclick="filtrarFlores()">Filtrar</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="resultados">
+            <div class="container">
+                <div id="listaFlores" class="flores-grid">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+<div id="modalEditar" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Editar Flor</h2>
+        <form id="formEditarFlor">
+            <input type="hidden" id="editarId">
+            <div class="form-group">
+                <label for="editarNomePopular">Nome Popular:</label>
+                <input type="text" id="editarNomePopular" required>
+            </div>
+            <div class="form-group">
+                <label for="editarNomeCientifico">Nome Científico:</label>
+                <input type="text" id="editarNomeCientifico" required>
+            </div>
+            <div class="form-group">
+                <label for="editarCategoria">Categoria:</label>
+                <select id="editarCategoria" required>
+                    <option value="Flores Tropicais">Flores Tropicais</option>
+                    <option value="Flores Nativas">Flores Nativas</option>
+                    <option value="Flores Ornamentais">Flores Ornamentais</option>
+                    <option value="Flores Silvestres">Flores Silvestres</option>
+                    <option value="Plantas Carnívoras">Plantas Carnívoras</option>
+                    <option value="Orquídeas">Orquídeas</option>
+                    <option value="Bromélias">Bromélias</option>
+                    <option value="Cactos e Suculentas com Flores">Cactos e Suculentas com Flores</option>
+                    <option value="Árvores Floridas">Árvores Floridas</option>
+                    <option value="Arbustos Floridos">Arbustos Floridos</option>
+                    <option value="Plantas Medicinais Floridas">Plantas Medicinais Floridas</option>
+                    <option value="Flores de Jardim">Flores de Jardim</option>
+                    <option value="Flores Raras e Endêmicas">Flores Raras e Endêmicas</option>
+                    <option value="Flores Noturnas">Flores Noturnas</option>
+                    <option value="Flores Aquáticas">Flores Aquáticas</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="editarDescricao">Descrição:</label>
+                <textarea id="editarDescricao" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="editarCaracteristicas">Características:</label>
+                <textarea id="editarCaracteristicas" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="editarCuriosidades">Curiosidades:</label>
+                <textarea id="editarCuriosidades" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="editarCultivo">Cultivo:</label>
+                <textarea id="editarCultivo" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="editarImagem">URL da Imagem:</label>
+                <input type="text" id="editarImagem" required>
+            </div>
+            <div class="form-buttons">
+                <button type="submit" class="btn-salvar">Salvar Alterações</button>
+                <button type="button" class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dúvidas</h3>
+                <ul>
+                    <li><a href="">Politíca de Privacidade</a></li>
+                    <li><a href="">Dúvidas Frequentes</a></li>
+                    <li><a href="">Regras do Site</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Institucional</h3>
+                <ul>
+                    <li><a href="">Nossa História</a></li>
+                    <li><a href="">Projetos Sociais</a></li>
+                    <li><a href="">Trabalhe Conosco</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p>sac@exoticaflora.com</p>
+                <p>(11) 99999-9999</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Flora Exótica</p>
+        </div>
+    </div>
+</footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarFlores();
+            
+            const modal = document.getElementById('modalEditar');
+            const span = document.getElementsByClassName('close')[0];
+            
+            span.onclick = function() {
+                modal.style.display = 'none';
+            }
+            
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                }
+            }
+            
+            document.getElementById('formEditarFlor').addEventListener('submit', function(e) {
+                e.preventDefault();
+                salvarEdicao();
+            });
+        });
+    
+        function carregarFlores() {
+            const flores = JSON.parse(localStorage.getItem('flores')) || [];
+            const listaFlores = document.getElementById('listaFlores');
+            
+            if (flores && flores.length > 0) {
+                listaFlores.innerHTML = '';
+                
+                flores.forEach(flor => {
+                    const florElement = document.createElement('div');
+                    florElement.className = 'flor-card';
+                    florElement.innerHTML = `
+                        <img src="${flor.imagem}" alt="${flor.nomePopular}" onerror="this.src='https://via.placeholder.com/300x200?text=Imagem+Não+Encontrada'">
+                        <div class="flor-info">
+                            <h3>${flor.nomePopular}</h3>
+                            <p class="nome-cientifico">${flor.nomeCientifico}</p>
+                            <p class="categoria">${flor.categoria}</p>
+                            <div class="acoes-flor">
+                                <a href="detalhes.html?id=${flor.id}" class="btn-detalhes">Ver detalhes</a>
+                                <button onclick="editarFlor(${flor.id})" class="btn-editar">Editar</button>
+                                <button onclick="excluirFlor(${flor.id})" class="btn-excluir">Excluir</button>
+                            </div>
+                        </div>
+                    `;
+                    listaFlores.appendChild(florElement);
+                });
+            } else {
+                listaFlores.innerHTML = '<p>Nenhuma flor cadastrada ainda.</p>';
+            }
+        }
+    
+        function filtrarFlores() {
+            const termoBusca = document.getElementById('buscarInput').value.toLowerCase();
+            const categoria = document.getElementById('filtroCategoria').value;
+            const flores = JSON.parse(localStorage.getItem('flores')) || [];
+            const listaFlores = document.getElementById('listaFlores');
+            
+            let floresFiltradas = flores;
+            
+            // filtro de busca
+            if (termoBusca) {
+                floresFiltradas = floresFiltradas.filter(flor => 
+                    flor.nomePopular.toLowerCase().includes(termoBusca) ||
+                    flor.nomeCientifico.toLowerCase().includes(termoBusca)
+                );
+            }
+            
+            // filtro de categoria
+            if (categoria) {
+                floresFiltradas = floresFiltradas.filter(flor => flor.categoria === categoria);
+            }
+            
+            if (floresFiltradas.length > 0) {
+                listaFlores.innerHTML = '';
+                
+                floresFiltradas.forEach(flor => {
+                    const florElement = document.createElement('div');
+                    florElement.className = 'flor-card';
+                    florElement.innerHTML = `
+                        <img src="${flor.imagem}" alt="${flor.nomePopular}" onerror="this.src='https://via.placeholder.com/300x200?text=Imagem+Não+Encontrada'">
+                        <div class="flor-info">
+                            <h3>${flor.nomePopular}</h3>
+                            <p class="nome-cientifico">${flor.nomeCientifico}</p>
+                            <p class="categoria">${flor.categoria}</p>
+                            <div class="acoes-flor">
+                                <a href="detalhes.html?id=${flor.id}" class="btn-detalhes">Ver detalhes</a>
+                                <button onclick="editarFlor(${flor.id})" class="btn-editar">Editar</button>
+                                <button onclick="excluirFlor(${flor.id})" class="btn-excluir">Excluir</button>
+                            </div>
+                        </div>
+                    `;
+                    listaFlores.appendChild(florElement);
+                });
+            } else {
+                listaFlores.innerHTML = '<p>Nenhuma flor encontrada com os filtros aplicados.</p>';
+            }
+        }
+    
+        function excluirFlor(id) {
+            if (confirm('Tem certeza que deseja excluir esta flor?')) {
+                let flores = JSON.parse(localStorage.getItem('flores')) || [];
+
+                const idNum = typeof id === 'string' ? parseInt(id) : id;
+                flores = flores.filter(flor => flor.id !== idNum);
+                localStorage.setItem('flores', JSON.stringify(flores));
+                carregarFlores();
+                alert('Flor excluída com sucesso!');
+            }
+        }
+    
+        function editarFlor(id) {
+            const flores = JSON.parse(localStorage.getItem('flores')) || [];
+
+            const idNum = typeof id === 'string' ? parseInt(id) : id;
+            const flor = flores.find(f => f.id === idNum);
+            
+            if (flor) {
+                document.getElementById('editarId').value = flor.id;
+                document.getElementById('editarNomePopular').value = flor.nomePopular;
+                document.getElementById('editarNomeCientifico').value = flor.nomeCientifico;
+                document.getElementById('editarCategoria').value = flor.categoria;
+                document.getElementById('editarDescricao').value = flor.descricao || '';
+                document.getElementById('editarCaracteristicas').value = flor.caracteristicas || '';
+                document.getElementById('editarCuriosidades').value = flor.curiosidades || '';
+                document.getElementById('editarCultivo').value = flor.cultivo || '';
+                document.getElementById('editarImagem').value = flor.imagem;
+                
+                document.getElementById('modalEditar').style.display = 'block';
+            } else {
+                alert('Flor não encontrada!');
+            }
+        }
+    
+        function salvarEdicao() {
+            const id = parseInt(document.getElementById('editarId').value);
+            const nomePopular = document.getElementById('editarNomePopular').value;
+            const nomeCientifico = document.getElementById('editarNomeCientifico').value;
+            const categoria = document.getElementById('editarCategoria').value;
+            const descricao = document.getElementById('editarDescricao').value;
+            const caracteristicas = document.getElementById('editarCaracteristicas').value;
+            const curiosidades = document.getElementById('editarCuriosidades').value;
+            const cultivo = document.getElementById('editarCultivo').value;
+            const imagem = document.getElementById('editarImagem').value;
+            
+            let flores = JSON.parse(localStorage.getItem('flores')) || [];
+            const index = flores.findIndex(flor => flor.id === id);
+            
+            if (index !== -1) {
+                flores[index] = {
+                    ...flores[index],
+                    nomePopular,
+                    nomeCientifico,
+                    categoria,
+                    descricao,
+                    caracteristicas,
+                    curiosidades,
+                    cultivo,
+                    imagem
+                };
+                
+                localStorage.setItem('flores', JSON.stringify(flores));
+                fecharModal();
+                carregarFlores();
+                alert('Flor atualizada com sucesso!');
+            } else {
+                alert('Erro ao salvar alterações!');
+            }
+        }
+    
+        function fecharModal() {
+            document.getElementById('modalEditar').style.display = 'none';
+        }
+        
+    </script>
+
+    <style>
+        .filtros-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .filtros-container select, .filtros-container button {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .filtros-container button {
+            background-color: #8F214D;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .flores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .flor-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .flor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .flor-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .flor-info {
+            padding: 15px;
+        }
+
+        .flor-info h3 {
+            color: #8F214D;
+            margin-bottom: 5px;
+        }
+
+        .nome-cientifico {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .categoria {
+            background-color: #B0688F;
+            color: white;
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .acoes-flor {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-detalhes, .btn-editar, .btn-excluir {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            text-align: center;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-detalhes {
+            background-color: #8F214D;
+            color: white;
+        }
+
+        .btn-editar {
+            background-color: #4a7b8c;
+            color: white;
+        }
+
+        .btn-excluir {
+            background-color: #d9534f;
+            color: white;
+        }
+
+        .btn-detalhes:hover {
+            background-color: #B0688F;
+        }
+
+        .btn-editar:hover {
+            background-color: #5a8b9c;
+        }
+
+        .btn-excluir:hover {
+            background-color: #c9302c;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn-salvar, .btn-cancelar {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-salvar {
+            background-color: #8F214D;
+            color: white;
+        }
+
+        .btn-cancelar {
+            background-color: #6c757d;
+            color: white;
+        }
+    </style>
+</body>
+</html>

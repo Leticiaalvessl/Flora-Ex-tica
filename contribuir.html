@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contribuir - Flora Exótica</title>
+    <link rel="stylesheet" href="./css/estilo.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Flora Exótica</h1>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar flores...">
+                <button>🔍</button>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="explorar.html">Explorar</a></li>
+                    <li><a href="contribuir.html" class="active">Contribuir</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="contribuir">
+            <div class="container">
+                <h2>Contribua com a Flora Exótica</h2>
+                <p>Compartilhe seu conhecimento sobre flores exóticas e ajude a enriquecer nossa enciclopédia!</p>
+                
+                <form id="formContribuicao" class="form-contribuicao">
+                    <div class="form-group">
+                        <label for="nomePopular">Nome Popular *</label>
+                        <input type="text" id="nomePopular" name="nomePopular" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nomeCientifico">Nome Científico *</label>
+                        <input type="text" id="nomeCientifico" name="nomeCientifico" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="categoria">Categoria *</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">Selecione uma categoria</option>
+                            <option value="Flores Tropicais">Flores Tropicais</option>
+                            <option value="Flores Nativas">Flores Nativas</option>
+                            <option value="Flores Ornamentais">Flores Ornamentais</option>
+                            <option value="Flores Silvestres">Flores Silvestres</option>
+                            <option value="Plantas Carnívoras">Plantas Carnívoras</option>
+                            <option value="Orquídeas">Orquídeas</option>
+                            <option value="Bromélias">Bromélias</option>
+                            <option value="Cactos e Suculentas com Flores">Cactos e Suculentas com Flores</option>
+                            <option value="Árvores Floridas">Árvores Floridas</option>
+                            <option value="Arbustos Floridos">Arbustos Floridos</option>
+                            <option value="Plantas Medicinais Floridas">Plantas Medicinais Floridas</option>
+                            <option value="Flores de Jardim">Flores de Jardim</option>
+                            <option value="Flores Raras e Endêmicas">Flores Raras e Endêmicas</option>
+                            <option value="Flores Noturnas">Flores Noturnas</option>
+                            <option value="Flores Aquáticas">Flores Aquáticas</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="descricao">Descrição *</label>
+                        <textarea id="descricao" name="descricao" rows="4" required placeholder="Origem, habitat..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="caracteristicas">Características</label>
+                        <textarea id="caracteristicas" name="caracteristicas" rows="4" placeholder="Cor, época de florescimento, tamanho..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="curiosidades">Curiosidades</label>
+                        <textarea id="curiosidades" name="curiosidades" rows="4" placeholder="Uso cultural, simbologia..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cultivo">Informações de Cultivo</label>
+                        <textarea id="cultivo" name="cultivo" rows="4" placeholder="Cuidados, condições ideais..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="imagem">URL da Imagem *</label>
+                        <input type="url" id="imagem" name="imagem" required placeholder="https://exemplo.com/imagem.jpg">
+                        <small>Cole a URL de uma imagem da flor</small>
+                    </div>
+                    
+                    <button type="submit" class="btn-enviar">Enviar Contribuição</button>
+                </form>
+                
+                <div id="mensagemConfirmacao" class="mensagem-confirmacao" style="display: none;">
+                    <p>✅ Obrigado por sua contribuição! Sua flor foi adicionada com sucesso.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Dúvidas</h3>
+                    <ul>
+                        <li><a href="">Politíca de Privacidade</a></li>
+                        <li><a href="">Dúvidas Frequentes</a></li>
+                        <li><a href="">Regras do Site</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Institucional</h3>
+                    <ul>
+                        <li><a href="">Nossa História</a></li>
+                        <li><a href="">Projetos Sociais</a></li>
+                        <li><a href="">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p>sac@exoticaflora.com</p>
+                    <p>(11) 99999-9999</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Flora Exótica</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+<script>
+    function adicionarFlor(flor) {
+        const flores = JSON.parse(localStorage.getItem('flores')) || [];
+        // Gerar ID único
+        const novoId = flores.length > 0 ? Math.max(...flores.map(f => f.id)) + 1 : 1;
+        flor.id = novoId;
+        flores.push(flor);
+        localStorage.setItem('flores', JSON.stringify(flores));
+        return flor;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('formContribuicao');
+        const mensagemConfirmacao = document.getElementById('mensagemConfirmacao');
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Coletar dados do formulário
+            const formData = new FormData(form);
+            const novaFlor = {
+                id: Date.now(), 
+                nomePopular: formData.get('nomePopular'),
+                nomeCientifico: formData.get('nomeCientifico'),
+                categoria: formData.get('categoria'),
+                descricao: formData.get('descricao'),
+                caracteristicas: formData.get('caracteristicas'),
+                curiosidades: formData.get('curiosidades'),
+                cultivo: formData.get('cultivo'),
+                imagem: formData.get('imagem')
+            };
+            
+            adicionarFlor(novaFlor);
+            
+            mensagemConfirmacao.style.display = 'block';
+            
+            form.reset();
+            
+            setTimeout(() => {
+                mensagemConfirmacao.style.display = 'none';
+            }, 5000);
+        });
+    });
+</script>
+
+    <style>
+        .contribuir {
+            padding: 40px 0;
+        }
+
+        .contribuir h2 {
+            color: #8F214D;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .contribuir > p {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .form-contribuicao {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #8F214D;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        .btn-enviar {
+            background-color: #8F214D;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            display: block;
+            width: 100%;
+        }
+
+        .btn-enviar:hover {
+            background-color: #B0688F;
+        }
+
+        .mensagem-confirmacao {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</body>
+</html>

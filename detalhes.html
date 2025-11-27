@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da Flor - Flora Exótica</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Flora Exótica</h1>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar flores...">
+                <button>🔍</button>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="explorar.html">Explorar</a></li>
+                    <li><a href="contribuir.html">Contribuir</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="detalhes-flor">
+            <div class="container">
+                <div id="conteudoFlor">
+                </div>
+                <div class="voltar">
+                    <a href="explorar.html" class="btn-voltar">← Voltar para Explorar</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Dúvidas</h3>
+                    <ul>
+                        <li><a href="">Politíca de Privacidade</a></li>
+                        <li><a href="">Dúvidas Frequentes</a></li>
+                        <li><a href="">Regras do Site</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Institucional</h3>
+                    <ul>
+                        <li><a href="">Nossa História</a></li>
+                        <li><a href="">Projetos Sociais</a></li>
+                        <li><a href="">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p>sac@exoticaflora.com</p>
+                    <p>(11) 99999-9999</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Flora Exótica</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function obterFlorPorId(id) {
+            const flores = JSON.parse(localStorage.getItem('flores')) || [];
+
+            const idNum = typeof id === 'string' ? parseInt(id) : id;
+            return flores.find(flor => flor.id === idNum);
+        }
+    
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const florId = urlParams.get('id');
+            
+            if (florId) {
+                carregarDetalhesFlor(florId);
+            } else {
+                document.getElementById('conteudoFlor').innerHTML = '<p>Flor não encontrada.</p>';
+            }
+        });
+    
+        function carregarDetalhesFlor(id) {
+            const flor = obterFlorPorId(id);
+            const conteudo = document.getElementById('conteudoFlor');
+            
+            if (flor) {
+                conteudo.innerHTML = `
+                    <div class="flor-header">
+                        <h2>${flor.nomePopular}</h2>
+                        <p class="nome-cientifico">${flor.nomeCientifico}</p>
+                        <span class="categoria">${flor.categoria}</span>
+                    </div>
+                    <div class="flor-content">
+                        <div class="flor-imagem">
+                            <img src="${flor.imagem}" alt="${flor.nomePopular}" onerror="this.src='https://via.placeholder.com/500x300?text=Imagem+Não+Encontrada'">
+                        </div>
+                        <div class="flor-informacoes">
+                            <div class="info-section">
+                                <h3>Descrição</h3>
+                                <p>${flor.descricao || 'Sem descrição disponível.'}</p>
+                            </div>
+                            ${flor.caracteristicas ? `
+                            <div class="info-section">
+                                <h3>Características</h3>
+                                <p>${flor.caracteristicas}</p>
+                            </div>
+                            ` : ''}
+                            ${flor.curiosidades ? `
+                            <div class="info-section">
+                                <h3>Curiosidades</h3>
+                                <p>${flor.curiosidades}</p>
+                            </div>
+                            ` : ''}
+                            ${flor.cultivo ? `
+                            <div class="info-section">
+                                <h3>Cultivo e Cuidados</h3>
+                                <p>${flor.cultivo}</p>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            } else {
+                conteudo.innerHTML = '<p>Flor não encontrada.</p>';
+            }
+        }
+    </script>
+
+    <style>
+        .detalhes-flor {
+            padding: 40px 0;
+        }
+
+        .flor-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .flor-header h2 {
+            color: #8F214D;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .nome-cientifico {
+            font-style: italic;
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .categoria {
+            background-color: #B0688F;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .flor-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .flor-imagem img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .info-section {
+            margin-bottom: 30px;
+        }
+
+        .info-section h3 {
+            color: #8F214D;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #B0688F;
+            padding-bottom: 5px;
+        }
+
+        .info-section p {
+            line-height: 1.8;
+        }
+
+        .btn-voltar {
+            display: inline-block;
+            background-color: #8F214D;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .btn-voltar:hover {
+            background-color: #B0688F;
+        }
+
+        .voltar {
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .flor-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .flor-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</body>
+</html>
